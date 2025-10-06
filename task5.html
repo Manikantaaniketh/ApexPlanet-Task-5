@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task-5</title>
+    <link rel="stylesheet" href="task5.css">
+    <script src="task5.js"></script>
+</head>
+<body>
+    <div class="container" id="app">
+  <header class="header" role="banner">
+    <div class="brand">
+      <div class="logo">MS</div>
+      <div>
+        <div style="font-weight:700">MiniShop</div>
+        <div style="font-size:13px;color:var(--muted)">Fast. Light. Offline-ready demo</div>
+      </div>
+    </div>
+
+    <div class="search-row" role="search">
+      <input id="q" class="input" placeholder="Search products..." aria-label="Search products"/>
+      <select id="cat" class="select" aria-label="Filter category">
+        <option value="all">All categories</option>
+        <option value="clothing">Clothing</option>
+        <option value="electronics">Electronics</option>
+        <option value="books">Books</option>
+      </select>
+      <select id="sort" class="select" aria-label="Sort products">
+        <option value="">Sort</option>
+        <option value="rating">Rating ↓</option>
+        <option value="priceLow">Price ↑</option>
+        <option value="priceHigh">Price ↓</option>
+      </select>
+      <button id="cartBtn" class="cart-btn" aria-haspopup="dialog" aria-expanded="false">Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="topbar" aria-hidden="false" style="gap:10px">
+      <div class="small">Showing <span id="shown">0</span> products</div>
+      <div class="badge" id="storageBadge">offline</div>
+    </section>
+
+    <section id="productGrid" class="grid" aria-live="polite"></section>
+
+    <div class="footer">Demo site — images use lazy loading. Replace sample images with optimized WebP/AVIF for production.</div>
+  </main>
+</div>
+
+
+<aside id="cartDrawer" class="cart-drawer" aria-label="Shopping cart" role="dialog">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div style="font-weight:700">Cart</div>
+    <button id="closeCart" class="small">Close</button>
+  </div>
+  <div id="cartItems"></div>
+  <div id="cartTotal" style="font-weight:700;padding-top:8px"></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+    <button id="clearCart" class="small">Clear</button>
+    <button id="checkout" class="btn">Checkout</button>
+  </div>
+</aside>
+</body>
+</html>
